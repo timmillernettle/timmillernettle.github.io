@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Anatomy of a Cell — MA 6th Grade Science</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --teal:    #0d9488;
+    --teal-lt: #ccfbf1;
+    --blue:    #2563eb;
+    --blue-lt: #dbeafe;
+    --green:   #16a34a;
+    --green-lt:#dcfce7;
+    --amber:   #d97706;
+    --amber-lt:#fef3c7;
+    --rose:    #e11d48;
+    --rose-lt: #ffe4e6;
+    --purple:  #7c3aed;
+    --purple-lt:#ede9fe;
+    --bg:      #f0fdf9;
+    --card:    #ffffff;
+    --text:    #1e293b;
+    --muted:   #64748b;
+    --radius:  14px;
+    --shadow:  0 4px 24px rgba(0,0,0,0.08);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0f766e 0%, #1d4ed8 100%);
+    color: #fff; text-align: center; padding: 56px 24px 48px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content:''; position:absolute; inset:0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(255,255,255,.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(255,255,255,.06) 0%, transparent 50%);
+  }
+  .hero .standard-badge {
+    display:inline-block; background:rgba(255,255,255,.2); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:4px 16px; font-size:.8rem; font-weight:700;
+    letter-spacing:.08em; text-transform:uppercase; margin-bottom:16px;
+  }
+  .hero h1 { font-family:'Playfair Display',serif; font-size:clamp(2rem,5vw,3.2rem); font-weight:900; line-height:1.15; margin-bottom:12px; }
+  .hero p { font-size:1.05rem; opacity:.88; max-width:560px; margin:0 auto 24px; }
+  .hero .meta { display:flex; justify-content:center; gap:24px; flex-wrap:wrap; opacity:.75; font-size:.85rem; }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  .section { margin: 40px 0; }
+
+  /* ── SECTION HEADERS ── */
+  .section-header {
+    display:flex; align-items:center; gap:12px;
+    font-family:'Playfair Display',serif; font-size:1.55rem; font-weight:700;
+    color: var(--teal); margin-bottom: 20px; padding-bottom:10px;
+    border-bottom: 3px solid var(--teal-lt);
+  }
+  .section-header .icon { font-size:1.6rem; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 24px 28px; margin-bottom: 16px;
+  }
+
+  /* ── READING TEXT ── */
+  .reading p { margin-bottom: 14px; font-size: 1.02rem; }
+  .reading strong { color: var(--teal); }
+
+  /* ── ORGANELLE CARDS ── */
+  .organelle-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; margin:20px 0; }
+  .organelle-card {
+    border-radius: var(--radius); padding: 18px 20px;
+    border-left: 5px solid; transition: transform .2s, box-shadow .2s; cursor:default;
+  }
+  .organelle-card:hover { transform:translateY(-3px); box-shadow:0 8px 32px rgba(0,0,0,.12); }
+  .organelle-card h3 { font-size: 1rem; font-weight:800; margin-bottom:6px; }
+  .organelle-card p  { font-size: .9rem; line-height:1.55; }
+  .organelle-card .emoji { font-size:1.6rem; margin-bottom:8px; display:block; }
+
+  .oc-nucleus    { background:#eff6ff; border-color:#2563eb; }
+  .oc-nucleus    h3 { color:#1d4ed8; }
+  .oc-membrane   { background:#f0fdf4; border-color:#16a34a; }
+  .oc-membrane   h3 { color:#15803d; }
+  .oc-wall       { background:#fefce8; border-color:#ca8a04; }
+  .oc-wall       h3 { color:#a16207; }
+  .oc-mito       { background:#fff1f2; border-color:#e11d48; }
+  .oc-mito       h3 { color:#be123c; }
+  .oc-chloro     { background:#f0fdf4; border-color:#4ade80; }
+  .oc-chloro     h3 { color:#15803d; }
+  .oc-ribosome   { background:#faf5ff; border-color:#7c3aed; }
+  .oc-ribosome   h3 { color:#6d28d9; }
+  .oc-vacuole    { background:#fff7ed; border-color:#f97316; }
+  .oc-vacuole    h3 { color:#c2410c; }
+  .oc-golgi      { background:#fdf4ff; border-color:#c026d3; }
+  .oc-golgi      h3 { color:#a21caf; }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-table { width:100%; border-collapse:collapse; font-size:.93rem; border-radius:var(--radius); overflow:hidden; }
+  .compare-table th { background:var(--teal); color:#fff; padding:12px 16px; text-align:left; font-weight:800; }
+  .compare-table td { padding:10px 16px; border-bottom:1px solid #e2e8f0; }
+  .compare-table tr:nth-child(even) td { background:#f8fafc; }
+  .compare-table .yes { color:var(--green); font-weight:700; }
+  .compare-table .no  { color:var(--rose);  font-weight:700; }
+
+  /* ── WORKSHEET SECTION ── */
+  .ws-header {
+    background: linear-gradient(135deg, #1e3a5f 0%, #0d9488 100%);
+    color:#fff; text-align:center; padding:40px 24px 32px; margin-top:48px;
+    border-radius:var(--radius) var(--radius) 0 0;
+  }
+  .ws-header h2 { font-family:'Playfair Display',serif; font-size:2rem; margin-bottom:8px; }
+  .ws-header p  { opacity:.85; font-size:.95rem; }
+
+  .ws-body { background:var(--card); border-radius:0 0 var(--radius) var(--radius); padding:32px 28px; box-shadow:var(--shadow); }
+
+  .activity {
+    background:#f8fafc; border-radius:var(--radius); padding:24px 26px; margin-bottom:28px;
+    border-left:5px solid var(--teal);
+  }
+  .activity-header {
+    display:flex; align-items:center; gap:10px; margin-bottom:14px;
+  }
+  .activity-num {
+    background:var(--teal); color:#fff; width:32px; height:32px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-weight:900; font-size:.95rem; flex-shrink:0;
+  }
+  .activity-title { font-weight:800; font-size:1.1rem; color:var(--teal); }
+  .activity-inst  { font-size:.9rem; color:var(--muted); margin-bottom:16px; font-style:italic; }
+
+  /* Activity 1 — Drag & Drop Label */
+  #cell-diagram { position:relative; margin:0 auto; width:100%; max-width:520px; }
+  #cell-diagram svg { width:100%; height:auto; display:block; }
+
+  .label-bank { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+  .drag-label {
+    background:#fff; border:2px dashed var(--teal); border-radius:8px;
+    padding:6px 14px; cursor:grab; font-weight:700; font-size:.88rem;
+    transition: background .15s, border-color .15s; user-select:none;
+    color: var(--teal);
+  }
+  .drag-label:hover { background:var(--teal-lt); }
+  .drag-label.used  { opacity:.35; pointer-events:none; }
+
+  .drop-zone {
+    position:absolute; background:rgba(255,255,255,.85); border:2px dashed #94a3b8;
+    border-radius:8px; min-width:90px; padding:4px 8px; font-size:.78rem; font-weight:700;
+    text-align:center; cursor:pointer; transition:background .2s, border-color .2s;
+    color:#475569; line-height:1.3;
+  }
+  .drop-zone:hover  { background:var(--teal-lt); border-color:var(--teal); }
+  .drop-zone.filled { background:var(--teal-lt); border-color:var(--teal); color:var(--teal); border-style:solid; }
+  .drop-zone.correct{ background:#dcfce7; border-color:var(--green); color:var(--green); border-style:solid; }
+  .drop-zone.wrong  { background:#ffe4e6; border-color:var(--rose);  color:var(--rose);  border-style:solid; }
+
+  /* Activity 2 — Function Match */
+  .match-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .match-item { display:flex; align-items:center; gap:10px; }
+  .match-item label { font-weight:700; font-size:.92rem; min-width:130px; }
+  .match-select {
+    flex:1; padding:8px 10px; border-radius:8px; border:2px solid #cbd5e1;
+    font-family:'Nunito',sans-serif; font-size:.88rem; background:#fff; cursor:pointer;
+    transition:border-color .2s;
+  }
+  .match-select:focus { outline:none; border-color:var(--teal); }
+  .match-select.correct { border-color:var(--green); background:#dcfce7; }
+  .match-select.wrong   { border-color:var(--rose);  background:#ffe4e6; }
+
+  /* Activity 3 — Fill in the Blank */
+  .blank-para { font-size:1rem; line-height:2.2; }
+  .blank-input {
+    display:inline-block; min-width:120px; border:none; border-bottom:2.5px solid var(--teal);
+    background:transparent; font-family:'Nunito',sans-serif; font-size:.98rem; font-weight:700;
+    color:var(--teal); text-align:center; padding:0 6px; outline:none;
+    transition:border-color .2s;
+  }
+  .blank-input:focus { border-color:var(--blue); }
+  .blank-input.correct { color:var(--green); border-color:var(--green); }
+  .blank-input.wrong   { color:var(--rose);  border-color:var(--rose); }
+
+  /* Activity 4 — True / False */
+  .tf-list { list-style:none; }
+  .tf-item { display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid #e2e8f0; font-size:.95rem; }
+  .tf-item:last-child { border-bottom:none; }
+  .tf-item .stmt { flex:1; }
+  .tf-btn-group { display:flex; gap:6px; }
+  .tf-btn {
+    padding:5px 14px; border-radius:999px; border:2px solid #cbd5e1;
+    background:#fff; font-weight:800; font-size:.82rem; cursor:pointer;
+    transition:all .15s;
+  }
+  .tf-btn:hover          { border-color:var(--teal); color:var(--teal); }
+  .tf-btn.selected-true  { background:var(--green); border-color:var(--green); color:#fff; }
+  .tf-btn.selected-false { background:var(--rose);  border-color:var(--rose);  color:#fff; }
+  .tf-btn.correct-state  { background:var(--green); border-color:var(--green); color:#fff; }
+  .tf-btn.wrong-state    { background:var(--rose);  border-color:var(--rose);  color:#fff; }
+
+  /* Activity 5 — Short Answer */
+  .short-q { margin-bottom:18px; }
+  .short-q p  { font-weight:700; margin-bottom:8px; font-size:.96rem; }
+  .short-q textarea {
+    width:100%; min-height:72px; border:2px solid #cbd5e1; border-radius:10px;
+    padding:10px 14px; font-family:'Nunito',sans-serif; font-size:.93rem;
+    resize:vertical; transition:border-color .2s;
+  }
+  .short-q textarea:focus { outline:none; border-color:var(--teal); }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display:inline-flex; align-items:center; gap:8px;
+    padding:11px 26px; border-radius:999px; border:none; cursor:pointer;
+    font-family:'Nunito',sans-serif; font-weight:800; font-size:.95rem;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(0,0,0,.15); }
+  .btn-primary { background:var(--teal); color:#fff; }
+  .btn-secondary { background:#f1f5f9; color:var(--text); }
+  .btn-reset { background:#fee2e2; color:var(--rose); }
+
+  .btn-row { display:flex; gap:12px; flex-wrap:wrap; margin-top:16px; }
+
+  /* ── SCORE ── */
+  .score-banner {
+    display:none; background:linear-gradient(135deg,var(--teal),var(--blue));
+    color:#fff; border-radius:var(--radius); padding:20px 28px;
+    text-align:center; margin-top:24px;
+  }
+  .score-banner.show { display:block; animation:pop .4s ease; }
+  .score-banner h3 { font-size:1.4rem; font-weight:900; }
+  .score-banner p  { opacity:.88; margin-top:4px; }
+  @keyframes pop { from{transform:scale(.9);opacity:0} to{transform:scale(1);opacity:1} }
+
+  /* ── KEY BOX ── */
+  .word-bank-box {
+    background:var(--amber-lt); border:2px solid var(--amber); border-radius:var(--radius);
+    padding:14px 18px; margin-bottom:18px; font-size:.9rem;
+  }
+  .word-bank-box strong { color:var(--amber); }
+
+  /* ── FOOTER ── */
+  .footer { text-align:center; padding:40px 24px; color:var(--muted); font-size:.85rem; }
+
+  @media(max-width:540px){
+    .match-grid { grid-template-columns:1fr; }
+    .organelle-grid { grid-template-columns:1fr; }
+    .hero h1 { font-size:1.7rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════ HERO ══════════ -->
+<div class="hero">
+  <div class="standard-badge">MA Standard 6.MS-LS1-2</div>
+  <h1>The Anatomy of a Cell</h1>
+  <p>Discover how the parts of a cell work together as one amazing living system</p>
+  <div class="meta">
+    <span>📚 Grade 6 Life Science</span>
+    <span>🔬 Structure &amp; Function</span>
+    <span>⏱ ~50 minutes</span>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ══════════ READING ══════════ -->
+<div class="section reading">
+
+  <div class="section-header"><span class="icon">📖</span> Reading: The Anatomy of a Cell</div>
+
+  <div class="card">
+    <p>Imagine a tiny factory — one so small that millions of them could fit on the period at the end of this sentence. Inside this factory, workers sort materials, produce energy, build products, and dispose of waste. That factory is a <strong>cell</strong>, and it is the basic unit of all life on Earth.</p>
+    <p>The Massachusetts science standard 6.MS-LS1-2 asks you to think about a cell <em>as a whole system</em> — meaning that every part has a job, and all the parts depend on each other. When one part fails, the whole system is affected. In this reading, you will learn what each part does and why the cell cannot survive without it.</p>
+  </div>
+
+  <div class="section-header" style="margin-top:32px;"><span class="icon">🏗️</span> Part 1 — The Cell as a System</div>
+  <div class="card">
+    <p>A <strong>system</strong> is a group of parts that work together to accomplish something. Think of your school building: doors, windows, hallways, classrooms, and a heating system all work together so that learning can happen. A cell works the same way. It must:</p>
+    <ul style="margin-left:20px;margin-bottom:12px;">
+      <li>Take in nutrients (food, water, oxygen)</li>
+      <li>Produce and use energy</li>
+      <li>Build proteins and other molecules</li>
+      <li>Remove waste products</li>
+      <li>Respond to its environment</li>
+      <li>Reproduce when needed</li>
+    </ul>
+    <p>Each of these jobs is handled by a specific <strong>organelle</strong> — a specialized structure inside the cell. The word "organelle" means "little organ," just like the heart and lungs are organs of your body, each organelle is an organ of the cell.</p>
+  </div>
+
+  <div class="section-header" style="margin-top:32px;"><span class="icon">🔬</span> Part 2 — The Key Organelles</div>
+  <p style="margin-bottom:16px;color:var(--muted);font-size:.95rem;">Hover over each card to explore the organelles required by 6.MS-LS1-2 and beyond.</p>
+
+  <div class="organelle-grid">
+    <div class="organelle-card oc-nucleus">
+      <span class="emoji">🧠</span>
+      <h3>Nucleus</h3>
+      <p>The control center of the cell. Contains DNA — the instructions for every protein and process in the cell. Surrounded by the <em>nuclear envelope</em>, a double membrane with tiny pores.</p>
+    </div>
+    <div class="organelle-card oc-membrane">
+      <span class="emoji">🚪</span>
+      <h3>Cell Membrane</h3>
+      <p>A flexible double layer of fat molecules that surrounds every cell. It acts as a <em>gatekeeper</em>, controlling what enters and exits — nutrients in, waste out. All cells have one.</p>
+    </div>
+    <div class="organelle-card oc-wall">
+      <span class="emoji">🧱</span>
+      <h3>Cell Wall</h3>
+      <p>A stiff outer layer found in plant cells (and bacteria) but NOT in animal cells. Made of cellulose, it provides structural support and protection, helping the plant stay upright.</p>
+    </div>
+    <div class="organelle-card oc-mito">
+      <span class="emoji">⚡</span>
+      <h3>Mitochondria</h3>
+      <p>The powerhouse of the cell! Converts glucose and oxygen into <em>ATP</em> — the cell's usable form of energy — through cellular respiration. Active cells like muscle cells have hundreds of them.</p>
+    </div>
+    <div class="organelle-card oc-chloro">
+      <span class="emoji">☀️</span>
+      <h3>Chloroplast</h3>
+      <p>Found only in plant cells and algae. Uses sunlight, water, and CO₂ to produce glucose through <em>photosynthesis</em>. Contains the green pigment chlorophyll. Plants are essentially solar-powered!</p>
+    </div>
+    <div class="organelle-card oc-ribosome">
+      <span class="emoji">🏭</span>
+      <h3>Ribosome</h3>
+      <p>Tiny structures that build proteins by reading instructions from the DNA. Found in all cells — prokaryotic and eukaryotic. Can float in the cytoplasm or be attached to the rough ER.</p>
+    </div>
+    <div class="organelle-card oc-vacuole">
+      <span class="emoji">💧</span>
+      <h3>Vacuole</h3>
+      <p>A storage organelle. Plant cells have one large <em>central vacuole</em> that stores water, creating pressure (turgor) that keeps the plant firm. Animal cells have smaller vacuoles for temporary storage.</p>
+    </div>
+    <div class="organelle-card oc-golgi">
+      <span class="emoji">📦</span>
+      <h3>Golgi Apparatus</h3>
+      <p>The cell's post office. Receives proteins made by the ribosomes, packages and modifies them, then ships them to their destination inside or outside the cell.</p>
+    </div>
+  </div>
+
+  <div class="section-header" style="margin-top:32px;"><span class="icon">🌿</span> Part 3 — Plant vs. Animal Cells</div>
+  <div class="card">
+    <p>Both plant and animal cells are <strong>eukaryotic</strong> (they have a nucleus and membrane-bound organelles). But there are important differences:</p>
+    <div style="overflow-x:auto;margin-top:16px;">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Structure</th>
+            <th>Plant Cell</th>
+            <th>Animal Cell</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Cell Membrane</td><td class="yes">✔ Yes</td><td class="yes">✔ Yes</td></tr>
+          <tr><td>Nucleus</td><td class="yes">✔ Yes</td><td class="yes">✔ Yes</td></tr>
+          <tr><td>Mitochondria</td><td class="yes">✔ Yes</td><td class="yes">✔ Yes</td></tr>
+          <tr><td>Ribosomes</td><td class="yes">✔ Yes</td><td class="yes">✔ Yes</td></tr>
+          <tr><td>Cell Wall</td><td class="yes">✔ Yes</td><td class="no">✖ No</td></tr>
+          <tr><td>Chloroplasts</td><td class="yes">✔ Yes</td><td class="no">✖ No</td></tr>
+          <tr><td>Large Central Vacuole</td><td class="yes">✔ Yes</td><td class="no">✖ No</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:14px;">Because plant cells have chloroplasts, they can make their own food from sunlight — they are <strong>producers</strong>. Animal cells rely on consuming other organisms for energy.</p>
+  </div>
+
+  <div class="section-header" style="margin-top:32px;"><span class="icon">🔄</span> Part 4 — How It All Works Together</div>
+  <div class="card">
+    <p>Remember — a cell is a <strong>system</strong>. Here's an example of how the parts team up:</p>
+    <ol style="margin-left:20px;">
+      <li style="margin-bottom:8px;">The <strong>cell membrane</strong> lets glucose (sugar) enter the cell from the bloodstream.</li>
+      <li style="margin-bottom:8px;">The <strong>mitochondria</strong> convert that glucose into ATP energy.</li>
+      <li style="margin-bottom:8px;">The <strong>nucleus</strong> sends instructions (as mRNA) to the ribosomes.</li>
+      <li style="margin-bottom:8px;"><strong>Ribosomes</strong> use those instructions to build proteins.</li>
+      <li style="margin-bottom:8px;">The <strong>Golgi apparatus</strong> packages and ships those proteins.</li>
+      <li style="margin-bottom:8px;">The <strong>cell membrane</strong> exports waste products out of the cell.</li>
+    </ol>
+    <p style="margin-top:10px;">If any step breaks down, the whole cell is affected. This is why scientists say the cell is a <em>system</em> — not just a bag of parts.</p>
+  </div>
+
+</div><!-- end reading section -->
+
+<!-- ══════════ WORKSHEET ══════════ -->
+<div class="section">
+  <div class="ws-header">
+    <h2>🧪 Interactive Worksheet</h2>
+    <p>Apply what you've read! Complete all 5 activities, then check your score.</p>
+  </div>
+  <div class="ws-body">
+
+    <!-- student info -->
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:28px;">
+      <div><label style="font-weight:700;font-size:.85rem;display:block;margin-bottom:4px;color:var(--muted);">STUDENT NAME</label>
+        <input type="text" placeholder="Your name..." style="width:100%;padding:8px 12px;border:2px solid #cbd5e1;border-radius:8px;font-family:'Nunito',sans-serif;font-size:.93rem;"/></div>
+      <div><label style="font-weight:700;font-size:.85rem;display:block;margin-bottom:4px;color:var(--muted);">DATE</label>
+        <input type="date" style="width:100%;padding:8px 12px;border:2px solid #cbd5e1;border-radius:8px;font-family:'Nunito',sans-serif;font-size:.93rem;"/></div>
+      <div><label style="font-weight:700;font-size:.85rem;display:block;margin-bottom:4px;color:var(--muted);">CLASS PERIOD</label>
+        <input type="text" placeholder="Period..." style="width:100%;padding:8px 12px;border:2px solid #cbd5e1;border-radius:8px;font-family:'Nunito',sans-serif;font-size:.93rem;"/></div>
+    </div>
+
+    <!-- ── ACTIVITY 1: Label the Cell ── -->
+    <div class="activity" id="act1">
+      <div class="activity-header">
+        <div class="activity-num">1</div>
+        <div class="activity-title">Label the Plant Cell (Drag &amp; Drop)</div>
+      </div>
+      <p class="activity-inst">Drag each label from the bank and drop it onto the correct arrow on the diagram. Click a filled label to remove it.</p>
+
+      <div class="label-bank" id="labelBank">
+        <div class="drag-label" draggable="true" data-name="Nucleus">Nucleus</div>
+        <div class="drag-label" draggable="true" data-name="Cell Membrane">Cell Membrane</div>
+        <div class="drag-label" draggable="true" data-name="Cell Wall">Cell Wall</div>
+        <div class="drag-label" draggable="true" data-name="Chloroplast">Chloroplast</div>
+        <div class="drag-label" draggable="true" data-name="Mitochondria">Mitochondria</div>
+        <div class="drag-label" draggable="true" data-name="Vacuole">Vacuole</div>
+        <div class="drag-label" draggable="true" data-name="Ribosome">Ribosome</div>
+        <div class="drag-label" draggable="true" data-name="Golgi Apparatus">Golgi Apparatus</div>
+      </div>
+
+      <div id="cell-diagram">
+        <!-- Plant cell SVG diagram -->
+        <svg viewBox="0 0 520 400" xmlns="http://www.w3.org/2000/svg" style="border-radius:12px;background:#f0fdf4;">
+          <!-- Cell Wall (outer) -->
+          <rect x="30" y="20" width="460" height="360" rx="60" fill="none" stroke="#a16207" stroke-width="10"/>
+          <!-- Cell Membrane -->
+          <rect x="46" y="36" width="428" height="328" rx="52" fill="#d1fae5" stroke="#16a34a" stroke-width="3"/>
+          <!-- Cytoplasm fill -->
+          <rect x="50" y="40" width="420" height="320" rx="50" fill="#ecfdf5"/>
+
+          <!-- Nucleus -->
+          <ellipse cx="200" cy="190" rx="62" ry="52" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+          <ellipse cx="200" cy="190" rx="28" ry="22" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5"/>
+          <text x="200" y="194" text-anchor="middle" fill="#1e40af" font-size="10" font-family="Nunito" font-weight="700">DNA</text>
+
+          <!-- Mitochondria -->
+          <ellipse cx="370" cy="120" rx="40" ry="22" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+          <path d="M338,118 Q360,108 382,118 Q360,128 338,118" fill="none" stroke="#e11d48" stroke-width="1.5"/>
+
+          <!-- Chloroplast -->
+          <ellipse cx="110" cy="120" rx="36" ry="18" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
+          <ellipse cx="110" cy="120" rx="24" ry="10" fill="#86efac" stroke="#15803d" stroke-width="1"/>
+
+          <!-- Vacuole (large central) -->
+          <ellipse cx="350" cy="255" rx="80" ry="60" fill="#bfdbfe" stroke="#3b82f6" stroke-width="2" fill-opacity=".6"/>
+
+          <!-- Ribosome dots -->
+          <circle cx="155" cy="260" r="5" fill="#7c3aed"/>
+          <circle cx="170" cy="280" r="5" fill="#7c3aed"/>
+          <circle cx="145" cy="285" r="5" fill="#7c3aed"/>
+
+          <!-- Golgi Apparatus -->
+          <path d="M255,310 Q285,302 315,310" fill="none" stroke="#c026d3" stroke-width="4" stroke-linecap="round"/>
+          <path d="M250,322 Q285,312 320,322" fill="none" stroke="#c026d3" stroke-width="4" stroke-linecap="round"/>
+          <path d="M252,334 Q285,324 318,334" fill="none" stroke="#c026d3" stroke-width="4" stroke-linecap="round"/>
+
+          <!-- ── ARROW LINES for labels ── -->
+          <!-- Cell Wall arrow  -->
+          <line x1="30" y1="10" x2="65" y2="50" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <!-- Cell Membrane arrow -->
+          <line x1="80" y1="8" x2="90" y2="52" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <!-- Nucleus arrow -->
+          <line x1="180" y1="360" x2="195" y2="240" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <!-- Mitochondria arrow -->
+          <line x1="460" y1="80" x2="408" y2="112" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <!-- Chloroplast arrow -->
+          <line x1="55" y1="80" x2="84" y2="112" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <!-- Vacuole arrow -->
+          <line x1="470" y1="300" x2="432" y2="268" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <!-- Ribosome arrow -->
+          <line x1="100" y1="360" x2="145" y2="280" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <!-- Golgi arrow -->
+          <line x1="260" y1="385" x2="275" y2="345" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+        </svg>
+
+        <!-- Drop zones positioned over arrow endpoints -->
+        <div class="drop-zone" id="dz-cellwall"   data-answer="Cell Wall"      style="top:0px;   left:0px;  ">Drop here</div>
+        <div class="drop-zone" id="dz-membrane"   data-answer="Cell Membrane"  style="top:-6px;  left:12%;  ">Drop here</div>
+        <div class="drop-zone" id="dz-nucleus"    data-answer="Nucleus"        style="bottom:2%; left:30%;  ">Drop here</div>
+        <div class="drop-zone" id="dz-mito"       data-answer="Mitochondria"   style="top:10%;   right:2%;  ">Drop here</div>
+        <div class="drop-zone" id="dz-chloro"     data-answer="Chloroplast"    style="top:10%;   left:2%;   ">Drop here</div>
+        <div class="drop-zone" id="dz-vacuole"    data-answer="Vacuole"        style="bottom:18%;right:1%;  ">Drop here</div>
+        <div class="drop-zone" id="dz-ribosome"   data-answer="Ribosome"       style="bottom:2%; left:12%;  ">Drop here</div>
+        <div class="drop-zone" id="dz-golgi"      data-answer="Golgi Apparatus"style="bottom:-2%;left:46%;  ">Drop here</div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="checkLabels()">✔ Check Labels</button>
+        <button class="btn btn-reset"   onclick="resetLabels()">↺ Reset</button>
+      </div>
+      <div id="label-feedback" style="margin-top:12px;font-weight:700;font-size:.95rem;"></div>
+    </div>
+
+    <!-- ── ACTIVITY 2: Function Match ── -->
+    <div class="activity" id="act2">
+      <div class="activity-header">
+        <div class="activity-num">2</div>
+        <div class="activity-title">Match the Function</div>
+      </div>
+      <p class="activity-inst">Use the drop-down to match each organelle to its correct function.</p>
+      <div class="match-grid" id="matchGrid">
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary"   onclick="checkMatch()">✔ Check Matches</button>
+        <button class="btn btn-reset"     onclick="resetMatch()">↺ Reset</button>
+      </div>
+      <div id="match-feedback" style="margin-top:12px;font-weight:700;font-size:.95rem;"></div>
+    </div>
+
+    <!-- ── ACTIVITY 3: Fill in the Blank ── -->
+    <div class="activity" id="act3">
+      <div class="activity-header">
+        <div class="activity-num">3</div>
+        <div class="activity-title">Fill in the Blank</div>
+      </div>
+      <div class="word-bank-box">
+        <strong>Word Bank:</strong> nucleus &nbsp;|&nbsp; cell membrane &nbsp;|&nbsp; chloroplasts &nbsp;|&nbsp; mitochondria &nbsp;|&nbsp; cell wall &nbsp;|&nbsp; ribosomes &nbsp;|&nbsp; system &nbsp;|&nbsp; vacuole &nbsp;|&nbsp; cellulose &nbsp;|&nbsp; ATP
+      </div>
+      <p class="activity-inst">Type the correct word from the word bank in each blank.</p>
+      <div class="blank-para">
+        <p style="margin-bottom:12px;">
+          1. A cell is not just a bag of parts — it works as a whole
+          <input class="blank-input" data-answer="system" placeholder="________"/> where every organelle has a job.
+        </p>
+        <p style="margin-bottom:12px;">
+          2. The <input class="blank-input" data-answer="nucleus" placeholder="________"/> is the control center that contains the cell's DNA.
+        </p>
+        <p style="margin-bottom:12px;">
+          3. Every cell — from bacteria to brain cells — is surrounded by a flexible
+          <input class="blank-input" data-answer="cell membrane" placeholder="________"/> that controls what enters and exits.
+        </p>
+        <p style="margin-bottom:12px;">
+          4. Plant cells have an extra rigid outer layer called the
+          <input class="blank-input" data-answer="cell wall" placeholder="________"/>, which is made of a material called
+          <input class="blank-input" data-answer="cellulose" placeholder="________"/>.
+        </p>
+        <p style="margin-bottom:12px;">
+          5. <input class="blank-input" data-answer="mitochondria" placeholder="________"/> convert glucose and oxygen into
+          <input class="blank-input" data-answer="ATP" placeholder="________"/>, the cell's usable energy.
+        </p>
+        <p style="margin-bottom:12px;">
+          6. Only plant cells have <input class="blank-input" data-answer="chloroplasts" placeholder="________"/>, which capture sunlight to make food through photosynthesis.
+        </p>
+        <p style="margin-bottom:12px;">
+          7. Proteins are built by tiny structures called
+          <input class="blank-input" data-answer="ribosomes" placeholder="________"/> found in all cells.
+        </p>
+        <p style="margin-bottom:12px;">
+          8. Plant cells store water in a large central
+          <input class="blank-input" data-answer="vacuole" placeholder="________"/> that helps keep the plant firm and upright.
+        </p>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="checkBlanks()">✔ Check Answers</button>
+        <button class="btn btn-reset"   onclick="resetBlanks()">↺ Reset</button>
+      </div>
+      <div id="blank-feedback" style="margin-top:12px;font-weight:700;font-size:.95rem;"></div>
+    </div>
+
+    <!-- ── ACTIVITY 4: True / False ── -->
+    <div class="activity" id="act4">
+      <div class="activity-header">
+        <div class="activity-num">4</div>
+        <div class="activity-title">True or False?</div>
+      </div>
+      <p class="activity-inst">Click TRUE or FALSE for each statement.</p>
+      <ul class="tf-list" id="tfList"></ul>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="checkTF()">✔ Check Answers</button>
+        <button class="btn btn-reset"   onclick="resetTF()">↺ Reset</button>
+      </div>
+      <div id="tf-feedback" style="margin-top:12px;font-weight:700;font-size:.95rem;"></div>
+    </div>
+
+    <!-- ── ACTIVITY 5: Short Answer ── -->
+    <div class="activity" id="act5">
+      <div class="activity-header">
+        <div class="activity-num">5</div>
+        <div class="activity-title">Think &amp; Explain (Short Answer)</div>
+      </div>
+      <p class="activity-inst">Answer each question in complete sentences using evidence from the reading.</p>
+
+      <div class="short-q">
+        <p>1. The standard 6.MS-LS1-2 says a cell works as a "whole system." Choose TWO organelles and explain how they work <em>together</em> to keep the cell alive.</p>
+        <textarea placeholder="Write your answer here..."></textarea>
+      </div>
+      <div class="short-q">
+        <p>2. Why can a plant cell survive without eating food, while an animal cell cannot? Use the word <em>chloroplast</em> in your answer.</p>
+        <textarea placeholder="Write your answer here..."></textarea>
+      </div>
+      <div class="short-q">
+        <p>3. A scientist discovers a new type of cell that has a cell wall, chloroplasts, and a large central vacuole. Is it more likely a plant cell or an animal cell? Explain your reasoning with at least two pieces of evidence.</p>
+        <textarea placeholder="Write your answer here..."></textarea>
+      </div>
+      <div class="short-q">
+        <p>4. If the mitochondria in a muscle cell stopped working, what would happen to the cell? Why? Refer to the cell as a system in your answer.</p>
+        <textarea placeholder="Write your answer here..."></textarea>
+      </div>
+      <div class="short-q">
+        <p>5. (BONUS — Model Thinking) Draw or describe a simple model of a plant cell. Label at least 5 organelles and write one sentence explaining what your model shows about the cell as a system.</p>
+        <textarea style="min-height:100px;" placeholder="Describe or sketch your model here..."></textarea>
+      </div>
+      <p style="font-size:.85rem;color:var(--muted);margin-top:8px;font-style:italic;">📝 Short-answer questions will be reviewed by your teacher.</p>
+    </div>
+
+    <!-- ── SCORE BANNER ── -->
+    <div class="btn-row" style="justify-content:center;">
+      <button class="btn btn-primary" onclick="calcTotalScore()" style="font-size:1rem;padding:14px 34px;">🏆 Calculate My Score</button>
+    </div>
+    <div class="score-banner" id="scoreBanner">
+      <h3 id="scoreTitle"></h3>
+      <p id="scoreDetail"></p>
+    </div>
+
+  </div><!-- ws-body -->
+</div><!-- section -->
+</div><!-- container -->
+
+<div class="footer">
+  <p>Massachusetts 6th Grade Science &nbsp;·&nbsp; Standard 6.MS-LS1-2 &nbsp;·&nbsp; <em>Develop and use a model to describe the function of a cell as a whole and ways parts of cells contribute to the function.</em></p>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+// ACTIVITY 1 — Drag & Drop Labels
+// ══════════════════════════════════════════════
+let currentDrag = null;
+
+document.querySelectorAll('.drag-label').forEach(el => {
+  el.addEventListener('dragstart', e => {
+    currentDrag = el;
+    e.dataTransfer.setData('text', el.dataset.name);
+  });
+});
+
+document.querySelectorAll('.drop-zone').forEach(zone => {
+  zone.addEventListener('dragover',  e => { e.preventDefault(); zone.style.background='#ccfbf1'; });
+  zone.addEventListener('dragleave', e => { if (!zone.classList.contains('filled')) zone.style.background=''; });
+  zone.addEventListener('drop', e => {
+    e.preventDefault();
+    zone.style.background = '';
+    const name = e.dataTransfer.getData('text');
+    // Un-use old label if zone already had one
+    if (zone.dataset.filled) {
+      const old = [...document.querySelectorAll('.drag-label')].find(l=>l.dataset.name===zone.dataset.filled);
+      if (old) old.classList.remove('used');
+    }
+    zone.textContent = name;
+    zone.dataset.filled = name;
+    zone.classList.add('filled');
+    zone.classList.remove('correct','wrong');
+    if (currentDrag) currentDrag.classList.add('used');
+  });
+  zone.addEventListener('click', () => {
+    if (zone.dataset.filled) {
+      const old = [...document.querySelectorAll('.drag-label')].find(l=>l.dataset.name===zone.dataset.filled);
+      if (old) old.classList.remove('used');
+      zone.textContent = 'Drop here';
+      delete zone.dataset.filled;
+      zone.classList.remove('filled','correct','wrong');
+    }
+  });
+});
+
+function checkLabels() {
+  let correct=0, total=0;
+  document.querySelectorAll('.drop-zone').forEach(zone => {
+    total++;
+    zone.classList.remove('correct','wrong');
+    if (zone.dataset.filled) {
+      if (zone.dataset.filled === zone.dataset.answer) { zone.classList.add('correct'); correct++; }
+      else zone.classList.add('wrong');
+    }
+  });
+  document.getElementById('label-feedback').innerHTML =
+    `<span style="color:${correct===total?'var(--green)':'var(--amber)'}">Labels: ${correct}/${total} correct</span>`;
+}
+function resetLabels() {
+  document.querySelectorAll('.drop-zone').forEach(z => {
+    z.textContent='Drop here'; delete z.dataset.filled;
+    z.classList.remove('filled','correct','wrong'); z.style.background='';
+  });
+  document.querySelectorAll('.drag-label').forEach(l=>l.classList.remove('used'));
+  document.getElementById('label-feedback').innerHTML='';
+}
+
+// ══════════════════════════════════════════════
+// ACTIVITY 2 — Function Match
+// ══════════════════════════════════════════════
+const matchData = [
+  { organelle:'Nucleus',        answer:'Stores DNA and controls cell activities' },
+  { organelle:'Cell Membrane',  answer:'Controls what enters and exits the cell' },
+  { organelle:'Cell Wall',      answer:'Provides rigid support in plant cells' },
+  { organelle:'Mitochondria',   answer:'Produces ATP energy for the cell' },
+  { organelle:'Chloroplast',    answer:'Captures sunlight to make food (photosynthesis)' },
+  { organelle:'Ribosome',       answer:'Builds proteins using DNA instructions' },
+  { organelle:'Vacuole',        answer:'Stores water and maintains turgor pressure' },
+  { organelle:'Golgi Apparatus',answer:'Packages and ships proteins to their destination' },
+];
+const allFunctions = matchData.map(d=>d.answer).sort(()=>Math.random()-.5);
+
+const matchGrid = document.getElementById('matchGrid');
+matchData.forEach(item => {
+  const div = document.createElement('div');
+  div.className = 'match-item';
+  div.innerHTML = `<label>${item.organelle}:</label>
+    <select class="match-select" data-answer="${item.answer}">
+      <option value="">— select —</option>
+      ${allFunctions.map(f=>`<option value="${f}">${f}</option>`).join('')}
+    </select>`;
+  matchGrid.appendChild(div);
+});
+
+function checkMatch() {
+  let c=0,t=0;
+  document.querySelectorAll('.match-select').forEach(sel=>{
+    t++;
+    sel.classList.remove('correct','wrong');
+    if(sel.value===sel.dataset.answer){sel.classList.add('correct');c++;}
+    else if(sel.value) sel.classList.add('wrong');
+  });
+  document.getElementById('match-feedback').innerHTML=
+    `<span style="color:${c===t?'var(--green)':'var(--amber)'}">Matches: ${c}/${t} correct</span>`;
+}
+function resetMatch(){
+  document.querySelectorAll('.match-select').forEach(s=>{s.value='';s.classList.remove('correct','wrong');});
+  document.getElementById('match-feedback').innerHTML='';
+}
+
+// ══════════════════════════════════════════════
+// ACTIVITY 3 — Fill in the Blank
+// ══════════════════════════════════════════════
+function checkBlanks() {
+  let c=0,t=0;
+  document.querySelectorAll('.blank-input').forEach(inp=>{
+    t++;
+    inp.classList.remove('correct','wrong');
+    if(inp.value.trim().toLowerCase()===inp.dataset.answer.toLowerCase()){inp.classList.add('correct');c++;}
+    else if(inp.value.trim()) inp.classList.add('wrong');
+  });
+  document.getElementById('blank-feedback').innerHTML=
+    `<span style="color:${c===t?'var(--green)':'var(--amber)'}">Fill-in: ${c}/${t} correct</span>`;
+}
+function resetBlanks(){
+  document.querySelectorAll('.blank-input').forEach(i=>{i.value='';i.classList.remove('correct','wrong');});
+  document.getElementById('blank-feedback').innerHTML='';
+}
+
+// ══════════════════════════════════════════════
+// ACTIVITY 4 — True / False
+// ══════════════════════════════════════════════
+const tfData = [
+  { stmt:'The cell membrane is found in both plant and animal cells.', ans:'true' },
+  { stmt:'Animal cells have chloroplasts to make their own food through photosynthesis.', ans:'false' },
+  { stmt:'The nucleus is the control center of the cell and contains DNA.', ans:'true' },
+  { stmt:'Mitochondria produce ATP, the cell\'s usable form of energy.', ans:'true' },
+  { stmt:'The cell wall is made of a material called chlorophyll.', ans:'false' },
+  { stmt:'A cell functions as a system where all parts depend on each other.', ans:'true' },
+  { stmt:'Both plant and animal cells have a cell wall and a cell membrane.', ans:'false' },
+  { stmt:'Ribosomes are found in all cells and are responsible for making proteins.', ans:'true' },
+  { stmt:'The large central vacuole in plant cells helps maintain turgor pressure.', ans:'true' },
+  { stmt:'Prokaryotic cells have a true, membrane-bound nucleus.', ans:'false' },
+];
+
+const tfList = document.getElementById('tfList');
+tfData.forEach((item,i)=>{
+  const li = document.createElement('li');
+  li.className = 'tf-item';
+  li.dataset.answer = item.ans;
+  li.innerHTML = `<span class="stmt">${i+1}. ${item.stmt}</span>
+    <div class="tf-btn-group">
+      <button class="tf-btn" onclick="selectTF(this,'true')">TRUE</button>
+      <button class="tf-btn" onclick="selectTF(this,'false')">FALSE</button>
+    </div>`;
+  tfList.appendChild(li);
+});
+
+function selectTF(btn, val) {
+  const li = btn.closest('.tf-item');
+  li.querySelectorAll('.tf-btn').forEach(b=>b.classList.remove('selected-true','selected-false'));
+  btn.classList.add(val==='true'?'selected-true':'selected-false');
+  li.dataset.selected = val;
+}
+function checkTF(){
+  let c=0,t=0;
+  document.querySelectorAll('.tf-item').forEach(li=>{
+    t++;
+    li.querySelectorAll('.tf-btn').forEach(b=>b.classList.remove('correct-state','wrong-state'));
+    if(li.dataset.selected){
+      const correct = li.dataset.selected===li.dataset.answer;
+      const btns = li.querySelectorAll('.tf-btn');
+      btns.forEach(b=>{
+        const bval = b.textContent.toLowerCase();
+        if(bval===li.dataset.answer) b.classList.add('correct-state');
+        else if(bval===li.dataset.selected && !correct) b.classList.add('wrong-state');
+      });
+      if(correct) c++;
+    }
+  });
+  document.getElementById('tf-feedback').innerHTML=
+    `<span style="color:${c===t?'var(--green)':'var(--amber)'}">True/False: ${c}/${t} correct</span>`;
+}
+function resetTF(){
+  document.querySelectorAll('.tf-item').forEach(li=>{
+    delete li.dataset.selected;
+    li.querySelectorAll('.tf-btn').forEach(b=>b.classList.remove('selected-true','selected-false','correct-state','wrong-state'));
+  });
+  document.getElementById('tf-feedback').innerHTML='';
+}
+
+// ══════════════════════════════════════════════
+// TOTAL SCORE
+// ══════════════════════════════════════════════
+function calcTotalScore(){
+  // Labels
+  let lc=0,lt=0;
+  document.querySelectorAll('.drop-zone').forEach(z=>{lt++;if(z.classList.contains('correct'))lc++;});
+  // Match
+  let mc=0,mt=0;
+  document.querySelectorAll('.match-select').forEach(s=>{mt++;if(s.value===s.dataset.answer)mc++;});
+  // Blanks
+  let bc=0,bt=0;
+  document.querySelectorAll('.blank-input').forEach(i=>{bt++;if(i.value.trim().toLowerCase()===i.dataset.answer.toLowerCase())bc++;});
+  // TF
+  let tc=0,tt=0;
+  document.querySelectorAll('.tf-item').forEach(li=>{tt++;if(li.dataset.selected===li.dataset.answer)tc++;});
+
+  const total = lc+mc+bc+tc;
+  const max   = lt+mt+bt+tt;
+  const pct   = Math.round(total/max*100);
+
+  let emoji = pct>=90?'🌟':pct>=75?'👍':pct>=60?'💪':'📚';
+  let msg   = pct>=90?'Outstanding work! You really understand cell anatomy!':
+              pct>=75?'Great job! Review the organelles you missed.':
+              pct>=60?'Good effort! Re-read sections on the parts you missed.':
+                      'Keep practicing! Review the reading and try again.';
+
+  const banner = document.getElementById('scoreBanner');
+  document.getElementById('scoreTitle').textContent  = `${emoji} Your Score: ${total}/${max} (${pct}%)`;
+  document.getElementById('scoreDetail').textContent = msg + ` Labels: ${lc}/${lt} · Matches: ${mc}/${mt} · Fill-in: ${bc}/${bt} · True/False: ${tc}/${tt}`;
+  banner.classList.add('show');
+  banner.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+</script>
+</body>
+</html>
